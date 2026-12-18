@@ -138,7 +138,8 @@ test('package has no runtime dependencies and references only shipped local file
   }
   for (const relative of ['locale/zh.json', 'locale/en.json']) await readFile(join(root, relative), 'utf8')
   assert.equal(manifest.exports['./icon'], undefined, 'no unused artwork')
-  const patch = await readFile(join(root, './cordis.patch.yml'), 'utf8')
+  // Git for Windows may normalize text files to CRLF on checkout.
+  const patch = (await readFile(join(root, './cordis.patch.yml'), 'utf8')).replaceAll('\r\n', '\n')
   assert.equal(patch, "- insert:\n    - id: dsh-voice-shortcut\n      name: '@local/dsh-voice-shortcut'\n")
   for (const language of ['zh', 'en']) {
     const messages = JSON.parse(await readFile(join(root, `locale/${language}.json`), 'utf8'))
