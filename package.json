@@ -1,0 +1,47 @@
+{
+  "name": "@local/dsh-voice-shortcut",
+  "version": "1.0.0",
+  "description": "Single-press Left Alt or Right Alt to start or stop DSH's built-in voice input.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwekmarcus0-bot/dsh-alt-voice-shortcut.git"
+  },
+  "homepage": "https://github.com/kwekmarcus0-bot/dsh-alt-voice-shortcut#readme",
+  "bugs": {
+    "url": "https://github.com/kwekmarcus0-bot/dsh-alt-voice-shortcut/issues"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "test",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

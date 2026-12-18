@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-voice-shortcut
+      name: '@local/dsh-voice-shortcut'

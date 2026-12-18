@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Voice input shortcut",
+    "description": "Adds one local keyboard shortcut for the built-in DeepSeek Harness voice input buttons. Requires the official experimental Voice input feature."
+  }
+}
