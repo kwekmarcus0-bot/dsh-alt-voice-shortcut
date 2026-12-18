@@ -126,7 +126,7 @@ test('package has no runtime dependencies and references only shipped local file
   assert.equal(manifest.license, 'MIT')
   assert.deepEqual(manifest.engines, { dsh: '^0.3.0-rc.4' })
   assert.equal(manifest.repository.url, 'git+https://github.com/kwekmarcus0-bot/dsh-alt-voice-shortcut.git')
-  assert.match(await readFile(join(root, 'LICENSE'), 'utf8'), /^MIT License\n/)
+  assert.match(await readFile(join(root, 'LICENSE'), 'utf8'), /^MIT License\r?\n/)
   assert.equal(manifest.dependencies, undefined)
   assert.deepEqual(manifest.dsh, {
     bundle: { patch: './cordis.patch.yml' },
