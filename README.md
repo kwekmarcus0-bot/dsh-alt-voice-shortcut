@@ -38,19 +38,19 @@
 
 ### 命令行安装（可选）
 
-如果已安装 DSH CLI，且 `dsh`、`git` 和 `pnpm` 都在 `PATH` 中：
+如果 DSH CLI 的 `dsh` 命令可用，且 `git`、`pnpm` 都在 `PATH` 中，可以指定 profile 安装。`desktop` 是桌面版的默认 profile；操作前请完全退出 DSH。用 DSH `0.3.0-rc.4` 自带运行时和 pnpm，把下面命令的 profile 名设为 `smoke`，已在一个隔离的临时 profile 中从本仓库实际安装成功；未在桌面版默认 profile 或旧版本上运行。
 
 ```sh
-dsh plugin add github:kwekmarcus0-bot/dsh-alt-voice-shortcut
+dsh plugin --profile desktop add github:kwekmarcus0-bot/dsh-alt-voice-shortcut
 ```
 
-或固定到当前版本：
+或固定到 `v1.0.0`：
 
 ```sh
-dsh plugin add github:kwekmarcus0-bot/dsh-alt-voice-shortcut#v1.0.0
+dsh plugin --profile desktop add github:kwekmarcus0-bot/dsh-alt-voice-shortcut#v1.0.0
 ```
 
-是否需要额外的 `--profile` 参数取决于你的 DSH 安装方式，以本机 `dsh plugin --help` 为准。安装后按提示启用或重启。没有 `prepare`／构建步骤，不需要为它批准 pnpm 构建脚本。
+`--profile` 是必需的：请把 `desktop` 换成你要安装到的 profile 名称。桌面版没有把 `dsh` 加入普通终端，推荐优先用上面的图形界面。该命令在临时环境中会自动把插件加入 profile 的 bundles；安装后按 DSH 的提示启用或重启。仓库没有 `prepare`／构建脚本，不需要为它批准 pnpm 构建脚本。
 
 ## 权限、隐私与边界
 
